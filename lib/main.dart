@@ -94,19 +94,33 @@ Row _temperature() {
 
 Wrap __temperatureForecast() {
   return Wrap(
-     children: <Widget>[
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [_chip("Mon", 12), _chip("Tu", 14), _chip("We", 8)]),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: [_chip("Th", 14), _chip("Fr", 15), _chip("Sut", 10)]),
-    ],
+    spacing: 8.0,
+    children: List.generate(8, (int index) {
+      return Chip(
+        label: Text('${index + 20}C', style: TextStyle(fontSize: 15.0)),
+        avatar: Icon(Icons.wb_cloudy, color: Colors.blue.shade300),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18.0),
+          side: BorderSide(color: Colors.grey),
+        ),
+        backgroundColor: Colors.grey.shade100,
+      );
+    }),
   );
+  // return Wrap(
+  //    children: <Widget>[
+  //       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,
+  //         children: [_chip("Mon", 12), _chip("Tu", 14), _chip("We", 8)]),
+  //     Row(
+  //       mainAxisAlignment: MainAxisAlignment.spaceAround,
+  //       children: [_chip("Th", 14), _chip("Fr", 15), _chip("Sut", 10)]),
+  //   ],
+  // );
 }
 
 Widget _chip(String day, int temperature) {
   return Chip(
-    avatar: Icon(Icons.cloud, size: 24.0, color:Colors.blue),
+    avatar: Icon(Icons.cloud, size: 24.0, color: Colors.blue),
     label: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
